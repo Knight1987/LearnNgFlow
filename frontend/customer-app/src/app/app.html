@@ -1,0 +1,8 @@
+<header class="topbar">
+  <h1>Customer Portal</h1>
+  @if (auth.isLoggedIn()) {
+    <span>Signed in as <strong>{{ auth.username() }}</strong>
+      <button type="button" class="link" (click)="logout()">Logout</button></span>
+  }
+</header>
+<main><router-outlet /></main>

@@ -1,0 +1,20 @@
+<section class="card" style="max-width:380px;margin:auto">
+  <h2>{{ mode() === 'login' ? 'Sign in' : 'Create account' }}</h2>
+  @if (error()) { <div class="fail">{{ error() }}</div> }
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="username">Username</label>
+    <input id="username" formControlName="username" autocomplete="username" [class.invalid]="showError('username')" />
+    @if (showError('username')) { <div class="err">Username is required (3-30 characters).</div> }
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" autocomplete="current-password" [class.invalid]="showError('password')" />
+    @if (showError('password')) { <div class="err">Password is required (min 6 characters).</div> }
+
+    <button class="primary" type="submit" [disabled]="busy()">{{ mode() === 'login' ? 'Login' : 'Register' }}</button>
+  </form>
+  <p>
+    <button type="button" class="link" style="color:#1f3a5f;margin:0" (click)="toggle()">
+      {{ mode() === 'login' ? 'Need an account? Register' : 'Have an account? Sign in' }}
+    </button>
+  </p>
+</section>

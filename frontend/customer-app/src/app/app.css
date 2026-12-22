@@ -1,0 +1,4 @@
+.topbar { display:flex; justify-content:space-between; align-items:center; padding:12px 24px; background:#1f3a5f; color:#fff; }
+.topbar h1 { margin:0; font-size:1.2rem; }
+main { max-width:900px; margin:24px auto; padding:0 16px; }
+.link { background:none; border:none; color:#9cc9ff; cursor:pointer; margin-left:12px; text-decoration:underline; }

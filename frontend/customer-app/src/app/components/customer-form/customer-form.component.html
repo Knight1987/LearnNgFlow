@@ -1,0 +1,48 @@
+<section class="card">
+  <h2>Add customer</h2>
+  @if (success()) { <div class="ok">{{ success() }}</div> }
+  @if (error()) { <div class="fail">{{ error() }}</div> }
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <label for="firstName">First name</label>
+    <input id="firstName" formControlName="firstName" [class.invalid]="invalid('firstName')" />
+    @if (invalid('firstName')) {
+      <div class="err">{{ form.controls.firstName.errors?.['server'] ?? 'First name is required (2-50 characters).' }}</div>
+    }
+
+    <label for="lastName">Last name</label>
+    <input id="lastName" formControlName="lastName" [class.invalid]="invalid('lastName')" />
+    @if (invalid('lastName')) {
+      <div class="err">{{ form.controls.lastName.errors?.['server'] ?? 'Last name is required (2-50 characters).' }}</div>
+    }
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" [class.invalid]="invalid('email')" />
+    @if (invalid('email')) {
+      <div class="err">{{ form.controls.email.errors?.['server'] ?? 'A valid email is required.' }}</div>
+    }
+
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" formControlName="phone" [class.invalid]="invalid('phone')" />
+    @if (invalid('phone')) {
+      <div class="err">{{ form.controls.phone.errors?.['server'] ?? 'Phone must be 7-15 digits.' }}</div>
+    }
+
+    <button class="primary" type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save customer' }}</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>Customers ({{ customers().length }})</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Created</th><th>By</th></tr></thead>
+    <tbody>
+      @for (c of customers(); track c.id) {
+        <tr>
+          <td>{{ c.id }}</td><td>{{ c.firstName }} {{ c.lastName }}</td><td>{{ c.email }}</td>
+          <td>{{ c.phone ?? '-' }}</td><td>{{ c.createdAtUtc | date: 'short' }}</td><td>{{ c.createdBy }}</td>
+        </tr>
+      } @empty { <tr><td colspan="6">No customers yet.</td></tr> }
+    </tbody>
+  </table>
+</section>
